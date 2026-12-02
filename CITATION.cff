@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+title: "Agent Ops Kit"
+message: "If you use this kit or reference the guide, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: "Manconi"
+    given-names: "Federico"
+repository-code: "https://github.com/fmanconi/agent-ops-kit"
+url: "https://fmanconi.github.io/agent-ops-kit/"
+license: MIT
+keywords:
+  - ai-agents
+  - agent-skills
+  - claude-code
+  - codex
+  - workflow-automation
