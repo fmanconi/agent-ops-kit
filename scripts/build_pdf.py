@@ -306,14 +306,38 @@ hr.section-sep { border: none; border-top: 1px solid #e2e8f0; margin: 16px 0; }
 """
 
 
-def build(preview: bool = False) -> None:
-    md_text = MD_PATH.read_text(encoding="utf-8")
+IT_COVER = """
+  <section class="cover">
+    <div>
+      <span class="cover-badge">Guida per neofiti · Kit open source</span>
+      <h1>Primi passi<br/>con le IA</h1>
+      <p class="subtitle">
+        Un primo prompt da incollare, le IA principali a confronto e come integrarle nel lavoro di ogni giorno
+        con VS Code e Antigravity.
+      </p>
+    </div>
+    <div class="cover-footer">
+      <span>github.com/fmanconi/agent-ops-kit · Licenza MIT</span>
+      <span>Dicembre 2026</span>
+    </div>
+  </section>
+"""
+
+
+def build(preview: bool = False, italian: bool = False) -> None:
+    global PDF_PATH
+    md_path = MD_PATH
+    if italian:
+        md_path = DOCS_DIR / "it" / "primi-passi.md"
+        PDF_PATH = DOCS_DIR / "it" / "Primi-Passi-con-le-IA.pdf"
+    md_text = md_path.read_text(encoding="utf-8")
     body_html = md_to_html(md_text)
     doc = f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="{'it' if italian else 'en'}">
 <head><meta charset="utf-8"/><title>Agent Ops Kit — Field Guide</title><style>{CSS}</style></head>
 <body>
-  <section class="cover">
+  {IT_COVER if italian else ""}
+  {"" if italian else '''<section class="cover">
     <div>
       <span class="cover-badge">Field Manual · Open Source Kit</span>
       <h1>The Personal AI<br/>Ecosystem</h1>
@@ -344,7 +368,7 @@ def build(preview: bool = False) -> None:
       <span>github.com/fmanconi/agent-ops-kit · MIT License</span>
       <span>December 2026</span>
     </div>
-  </section>
+  </section>'''}
   <main class="content">{body_html}</main>
 </body>
 </html>
@@ -369,4 +393,6 @@ def build(preview: bool = False) -> None:
 
 
 if __name__ == "__main__":
-    build(preview=False)
+    import sys
+
+    build(preview=False, italian="--it" in sys.argv)

@@ -39,3 +39,7 @@ Esegui prima una scansione in sola lettura (Step 0) del mio workspace e delle co
 Poi fammi al massimo 5 domande mirate (Step 1) con la tua proposta per ogni scelta.
 Dopo il mio ok, implementa l'architettura a 5 strati, collega le skill condivise tra le IA attive, attiva gli hook Python in hooks/ e verifica tutto secondo agent-setup/VERIFICATION-SPEC.md.
 ```
+
+## 5. Primo Prompt per Neofiti (Italiano, senza il kit già scaricato)
+
+Non serve avere clonato la repository: il prompt completo, con spiegazioni su IA principali e integrazione in VS Code/Antigravity, è in [`docs/it/primi-passi.md`](../docs/it/primi-passi.md).

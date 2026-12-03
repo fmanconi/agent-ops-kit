@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.1.0] - 2026-12-03
+
+### Added
+- Guide section 6 "Field Notes": script-generated truth checks, four rules for reports and measurements, five guards for long-running projects, and weekly habits (dead-ends file, parallel-agent git hygiene, junction checks, Windows shell pitfalls, one-shot delegation).
+- `docs/it/primi-passi.md`: beginner guide in Italian with a self-contained first prompt, a tool comparison and VS Code/Antigravity workflow.
+- `docs/it/Primi-Passi-con-le-IA.pdf`; `scripts/build_pdf.py --it` builds it.
+- Matching Italian summary in `docs/it/index.md`.
+
+### Changed
+- Setup checklist is now section 7 and gains a truth-check step.
+
 ## [1.0.0] - 2026-12-02
 
 ### Added

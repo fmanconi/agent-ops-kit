@@ -138,7 +138,42 @@ Avoid "all-in-one agent OS" monorepos that inject hundreds of `always_on` rules,
 
 ---
 
-## 6. 60-Minute Setup Checklist
+## 6. Field Notes: Reports, Measurements & Living Projects
+
+Lessons from running this setup for months. None needs a new tool; each is a habit or a 20-line script.
+
+### Reports Written by Scripts, Not by Models
+A prose status report written by an LLM costs thousands of tokens and is wrong two days later. Keep exactly two kinds:
+1. **Automatic truth checks (zero AI, scheduled).** One script per workspace or project verifies what rots silently: paths cited in cards or plans that no longer exist, root files over their line cap, repos left on an agent branch, new folders without a `CONTEXT.md`, "In progress" items untouched for weeks. Output is `OK` or a list of lines to fix.
+2. **Dated end-of-phase snapshots** (`report/YYYY-MM-DD-<topic>.md`, exported to PDF only when it leaves the repo). Write one when a phase closes, a criterion is verified or an irreversible decision is made, never on a calendar when nothing changed.
+
+### Four Rules for Every Number
+1. **Every number comes from a script**, never from the model's memory. Keep the script, the exact command and the random seed next to the report.
+2. **Write the threshold before the result.** Record value, unit, date and the pass line fixed *before* running. With sampling or generative models add the spread (confidence interval or several seeds): a difference inside the noise is "not established", not "improved".
+3. **Never rewrite a report.** It is the verified photograph of that day. Re-measuring next month creates a new dated file.
+4. **Markdown is the source, PDF is the export.**
+
+### Five Guards for Projects That Stay Running
+- **Pure logic, checked boundaries:** rules never touch network, disk or the system clock ("now" is an argument); an AST test forbids backward imports between layers.
+- **Data outlives code:** every schema or file-format version leaves a tiny frozen synthetic fixture (hash-protected) that tests migrate forward.
+- **Resource budgets in tests:** caps on suite duration, exit code `0`, RAM (critical on small servers) and LLM-subprocess timeouts.
+- **Thresholds in config** with unit and rationale; no personal paths or names hard-coded in anything meant to be shared.
+- **Invariant tests:** properties that hold for any sequence of operations (undo restores fields, a double import does not double rows).
+
+### Small Habits That Pay Back Every Week
+- **Dead ends file (`RETRY.md` / `DEAD-ENDS.md`):** one line per tried-and-failed approach with the reason. An unwritten failure gets retried by you in six months or by the agent in six hours.
+- **Close every session by writing in the plan.** Thirty seconds; it makes tomorrow's session a continuation instead of a restart.
+- **One launch command, written in the project card.** If starting the project takes steps that live only in your head, the agent cannot verify anything it writes.
+- **Parallel agents on one repo:** never `git add -A`; list your own paths. With a shared index, stage and commit in the *same* command (`git commit -- file` takes the working tree, not what you staged).
+- **Check for junctions/symlinks before writing** into any synced or cloud-backed folder: a "local" subfolder may be a link into a shared drive.
+- **Windows shells:** Python on Windows writes CRLF (use `newline="\n"` in repos kept in LF); heredocs that contain `C:\...` paths can silently corrupt backslashes, so write such files with a file tool or Python.
+- **Moving folders on Windows:** use `[IO.Directory]::Move`, not `Move-Item`; with an editor holding handles open the latter can stop halfway.
+- **Corporate TLS errors in package managers:** point to the CA file (`cafile`), never turn strict SSL off.
+- **Delegate to another account or tool with a one-shot CLI** (`claude -p`, `agy -p`) from the workspace root, passing a surgical brief and reading back only the result.
+
+---
+
+## 7. 60-Minute Setup Checklist
 
 1. **Audit active AI harnesses:** Remove dead/unused profiles and ensure every active tool (including Codex and Copilot) points to `AGENTS.md`.
 2. **Create one canonical skills repo:** Prune duplicate skills and link shared ones via symlinks/junctions (`scripts/bootstrap.py`).
@@ -146,6 +181,7 @@ Avoid "all-in-one agent OS" monorepos that inject hundreds of `always_on` rules,
 4. **Move hard bans into Python hooks:** Enable `hooks/guard_pretool.py` and `hooks/check_secrets.py`.
 5. **Automate workspace truth:** Run `hooks/sync_stato.py` on a schedule or pre-session hook.
 6. **Enforce `verification-loop`:** Never accept "done" without fresh post-edit command output.
+7. **Add one truth-check script** (section 6) that prints `OK` or the stale lines, and run it on a schedule.
 
 ---
 

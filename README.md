@@ -26,7 +26,7 @@
 - **Deterministic guardrails:** Enforce read-only mounts, lint config protection, secret scanning, and `--no-verify` blocks in code—not polite prose.
 - **Ready in 60 seconds:** Try everything in an isolated `--demo` sandbox before touching your real workspace.
 
-> **Versione italiana (Extra):** Se preferisci leggere in italiano, trovi l'introduzione dedicata in [docs/it/index.md](docs/it/index.md) e il manuale completo scaricabile in PDF: [Guida-Integrazione-IA-Efficiente.pdf](docs/it/Guida-Integrazione-IA-Efficiente.pdf).
+> **Versione italiana (Extra):** Se preferisci leggere in italiano, trovi l'introduzione dedicata in [docs/it/index.md](docs/it/index.md) la guida per neofiti [Primi passi](docs/it/primi-passi.md) ([PDF](docs/it/Primi-Passi-con-le-IA.pdf)) e il manuale completo scaricabile in PDF: [Guida-Integrazione-IA-Efficiente.pdf](docs/it/Guida-Integrazione-IA-Efficiente.pdf).
 
 ## Why Agent Ops Kit
 

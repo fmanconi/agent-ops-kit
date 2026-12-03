@@ -22,6 +22,23 @@ Lavorare con una sola chat IA è semplice. Far convivere **più strumenti insiem
 
 ---
 
+**Parti da zero?** Leggi [Primi passi](primi-passi.md): un primo prompt da incollare, le IA principali a confronto e come integrarle con VS Code e Antigravity.
+
+---
+
+## Novità (v1.1.0): note dal campo
+
+Aggiunta la sezione 6 della guida inglese, qui in sintesi:
+
+- **Report scritti da script, non dal modello.** Due soli tipi: controlli automatici di verità (percorsi citati che non esistono più, file di radice oltre il tetto, repo rimasti su un ramo d'agente, cartelle senza `CONTEXT.md`, voci «In corso» ferme) che stampano `OK` o le righe da sistemare; e fotografie datate di fine fase, mai a calendario.
+- **Quattro regole per ogni numero:** esce da uno script; la soglia si scrive *prima* del risultato (con dispersione se c'è campionamento: dentro il rumore si scrive «non stabilito»); un report non si riscrive, se ne fa uno nuovo; sorgente Markdown, PDF solo in uscita.
+- **Cinque guardie per i progetti sempre accesi:** logica pura con confini tra strati verificati da test; fixture sintetiche congelate per le migrazioni dei dati; budget di durata, RAM e timeout nei test; soglie in configurazione con unità e perché; prove di invarianti.
+- **Abitudini piccole che rendono:** file dei vicoli ciechi; chiudere la sessione scrivendo nel piano; un solo comando di avvio nella scheda; con più agenti sullo stesso repo mai `git add -A` e staging+commit nello stesso comando; controllare junction/symlink prima di scrivere in cartelle sincronizzate; su Windows attenzione a CRLF, ai backslash negli heredoc e a `Move-Item` con l'editor aperto; errori di certificato → `cafile`, mai SSL spento; deleghe con CLI one-shot (`claude -p`) e brief chirurgico.
+
+> Il PDF italiano è ancora quello della v1.0.0; la sezione 6 completa è nel [PDF inglese](../Agent-Ops-Kit-Guide.pdf).
+
+---
+
 ## Avvio rapido con i file del kit
 
 ```bash
