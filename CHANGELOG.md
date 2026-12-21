@@ -12,6 +12,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - README "Limits" section (the guard is a safety net, not a sandbox; only Claude Code is wired; secret scan is pattern-based; tests cover the hooks only).
 - GitHub Actions: tests on Linux and Windows, and a workflow that builds and publishes the documentation site.
 
+### Fixed
+- `sync_stato.inspect_repo` now resolves both paths, so a repo reached through a Windows short (8.3) path no longer raises `ValueError` (found by the new Windows CI job).
+
 ### Changed
 - README: the cross-harness claim now separates rules files and skills (all agents) from the guard hook (Claude Code), and starts from the problem.
 

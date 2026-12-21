@@ -61,6 +61,7 @@ def find_git_repos(root: Path, max_depth: int = 3) -> list[Path]:
 
 def inspect_repo(repo: Path, root: Path) -> RepoStatus:
     """Collect branch, dirty count, and last commit metadata for one repository."""
+    repo, root = repo.resolve(), root.resolve()  # tolerate short (8.3) Windows paths
     rel = "." if repo == root else repo.relative_to(root).as_posix()
     branch = run_git(repo, "branch", "--show-current") or "DETACHED"
     dirty_lines = [ln for ln in run_git(repo, "status", "--porcelain").splitlines() if ln.strip()]
