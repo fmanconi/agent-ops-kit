@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.2.0] - 2026-12-21
+
+### Added
+- Skill `secure-web-checklist`: nine phases (supply chain, headers, server-side validation, ownership, file downloads, audit trail, sign-in, housekeeping, secrets and the agent), each with a verifiable "Done when" check. Distilled from hardening a real internal web app, with project details removed.
+- `agent-setup/claude-settings.example.json`: `permissions.deny` rules for `.env` and key files, with the limits (Bash, sandbox, `.claudeignore`) documented in `HARNESS-ADAPTERS.md`.
+- Tests: the example settings deny `.env` reads, the adapters doc states the sandbox limit, every skill has a matching name and description, and every checklist phase has a "Done when" check.
+
 ## [1.1.1] - 2026-12-21
 
 ### Added

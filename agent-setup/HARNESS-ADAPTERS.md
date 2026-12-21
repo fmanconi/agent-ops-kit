@@ -15,6 +15,12 @@ Claude Code does **not** automatically load instructions from a drive root or ou
 @/abs/path/to/workspace/AGENTS.md
 ```
 
+### Deny reads of secrets (`~/.claude/settings.json` or project `.claude/settings.json`)
+
+Merge the `permissions.deny` rules from [`claude-settings.example.json`](claude-settings.example.json). `.gitignore` keeps `.env` out of Git, not out of the agent's reach, and a line in `CLAUDE.md` is an instruction, not a block.
+
+Limits (from the Claude Code documentation, checked 2026-12-21): a `Read` deny rule applies to the built-in file tools and to file commands Claude Code recognises (`cat`, `head`, `tail`, `sed`, `tee`); it does **not** stop every Bash route, for example a script that opens the file itself. For a real boundary enable the sandbox (`sandbox.filesystem.denyRead`) and keep production keys outside the working folder. `.claudeignore` has no effect.
+
 ### Deterministic Hook (`~/.claude/settings.json`)
 Merge into existing `hooks.PreToolUse` (never overwrite user permissions/env blindly):
 

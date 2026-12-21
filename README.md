@@ -36,7 +36,7 @@
 |---|---|---|
 | **Ad-hoc chat prompts** | Fast start on one task | Rules drift across tools; agents re-scan huge folders every session |
 | **Monorepo "OS" bundles (300+ skills)** | Everything pre-installed | Context bloat, hidden background LLM calls, brittle cross-OS hooks |
-| **Agent Ops Kit** | **5-layer architecture, 7 curated skills, 3 stdlib hooks, EN+IT PDF guides** | **Fill in your own project paths & run one bootstrap command** |
+| **Agent Ops Kit** | **5-layer architecture, 8 curated skills, 3 stdlib hooks, EN+IT PDF guides** | **Fill in your own project paths & run one bootstrap command** |
 
 ## What's Inside
 
@@ -44,7 +44,7 @@
 - **`docs/Agent-Ops-Kit-Guide.pdf`** (+ `docs/GUIDE.md`) — Complete English handbook on the 5-layer architecture, Brain/Arm orchestration, prompt-cache discipline, and external patterns (`AGENTS.md`, `agentskills.io`, Verification Loop, RED/GREEN handoffs).
 - **`docs/it/Guida-Integrazione-IA-Efficiente.pdf`** (+ `docs/it/index.md`) — Extra Italian guide and introduction.
 - **`templates/`** — Copy-paste root & project cards (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `OBJECTIVES.md`, `PROFILE.md`, `CONTEXT.md`, `HANDOFF.md`, `ROADMAP.md`, `_discarded/DISCARDED.md`).
-- **`skills/`** — 7 portable `agentskills.io` skills (`verification-loop`, `grill-me`, `diagnosing-bugs`, `writing-for-agents`, `handoff`, `retro`, `research`).
+- **`skills/`** — 8 portable `agentskills.io` skills (`verification-loop`, `grill-me`, `diagnosing-bugs`, `writing-for-agents`, `handoff`, `retro`, `research`, `secure-web-checklist`).
 - **`hooks/`** — 3 zero-dependency Python scripts (`guard_pretool.py`, `check_secrets.py`, `sync_stato.py`).
 
 ## Let Your AI Set This Up For You
@@ -97,6 +97,7 @@ python hooks/sync_stato.py /path/to/workspace --out STATUS.md
 Read this before you rely on it:
 
 - **The guard is a safety net, not a sandbox.** `guard_pretool.py` matches patterns in the command text. It blocks `git commit --no-verify`, edits to protected paths and edits to lint configs. It does **not** catch a deletion done through an interpreter (for example a Python one-liner), and it does not block `git push --no-verify`.
+- **A `Read` deny rule is not a full boundary.** The example in [`agent-setup/claude-settings.example.json`](agent-setup/claude-settings.example.json) stops the agent's file tools and common file commands from reading `.env` and keys, but a script that opens the file itself can still read it. For a real boundary use the Claude Code sandbox and keep production keys outside the working folder.
 - **Only Claude Code is wired.** The `PreToolUse` hook is set up for Claude Code. For the other agents, the kit gives you the rules files and skills; enforcement is by instruction, not by code.
 - **The secret scan is pattern-based.** `check_secrets.py` finds the patterns it knows and will miss the rest.
 - **The tests cover the three hooks**, not the instructions in the Markdown files and skills. Those are written from daily use and are not benchmarked.
