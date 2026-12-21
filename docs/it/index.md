@@ -7,6 +7,8 @@ Questa sezione raccoglie la **versione italiana completa** dell'architettura e d
 
 ---
 
+> **Crediti:** diverse skill sono ispirate a [mattpocock/skills](https://github.com/mattpocock/skills) di Matt Pocock (MIT). Vedi [CREDITS](https://github.com/fmanconi/agent-ops-kit/blob/main/CREDITS.md).
+
 ## Perché questo kit (in 30 secondi)
 
 Lavorare con una sola chat IA è semplice. Far convivere **più strumenti insieme** (Claude Code, OpenAI Codex, Antigravity/Gemini, Cursor, GitHub Copilot) su progetti reali senza duplicare istruzioni, dimenticare vincoli o bruciare token richiede un sistema minimo ma rigoroso:

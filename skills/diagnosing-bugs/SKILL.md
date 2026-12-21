@@ -5,6 +5,8 @@ description: Evidence-driven debugging loop for hard bugs, flaky behavior, and p
 
 # Diagnosing Bugs
 
+> Inspired by the [`diagnosing-bugs`](https://github.com/mattpocock/skills/tree/main/skills/engineering/diagnosing-bugs) skill in [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, Matt Pocock). This is a shorter rewrite with the kit's own rules; for the full original, use his.
+
 Follow these phases in order; skip a phase only when explicitly justified.
 
 1. **Reproduce reliably:** Capture the exact command, inputs, environment, and observed failure before reading unrelated code.

@@ -5,6 +5,8 @@ description: Reference for writing or refactoring SKILL.md, AGENTS.md, CLAUDE.md
 
 # Writing for Agents
 
+> Inspired by the [`writing-for-agents`](https://github.com/mattpocock/skills/tree/main/skills/productivity/writing-for-agents) skill in [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, Matt Pocock). This is a shorter rewrite with the kit's own rules; for the full original, use his.
+
 Every line in an always-loaded instruction file competes for attention on every turn.
 
 ## Core Principles

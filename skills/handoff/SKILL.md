@@ -5,6 +5,8 @@ description: Close a session cleanly by updating the living plan, capturing open
 
 # Session Handoff
 
+> Inspired by the [`handoff`](https://github.com/mattpocock/skills/tree/main/skills/productivity/handoff) skill in [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, Matt Pocock). This is a shorter rewrite with the kit's own rules; for the full original, use his.
+
 Leave the workspace ready so the next session (human or agent) resumes in 30 seconds without re-exploring the codebase.
 
 ## Checklist

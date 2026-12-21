@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.1.1] - 2026-12-21
+
+### Added
+- `CREDITS.md`: credit to Matt Pocock's `mattpocock/skills` for six skills, with a note in each `SKILL.md`; README and docs index point to it.
+- `SCOPE.md`: what the kit accepts and what it will not do.
+- README "Limits" section (the guard is a safety net, not a sandbox; only Claude Code is wired; secret scan is pattern-based; tests cover the hooks only).
+- GitHub Actions: tests on Linux and Windows, and a workflow that builds and publishes the documentation site.
+
+### Changed
+- README: the cross-harness claim now separates rules files and skills (all agents) from the guard hook (Claude Code), and starts from the problem.
+
 ## [1.1.0] - 2026-12-03
 
 ### Added

@@ -20,7 +20,9 @@
 
 ---
 
-**In one sentence:** `agent-ops-kit` gives you a single source of truth for workspace rules (`AGENTS.md`), portable `SKILL.md` workflows, and zero-dependency Python safety hooks that work across **Claude Code, OpenAI Codex, Antigravity/Gemini, Cursor, and GitHub Copilot**.
+**In one sentence:** `agent-ops-kit` gives you a single source of truth for workspace rules (`AGENTS.md`), portable `SKILL.md` workflows, and three zero-dependency Python guardrails. The rules files and skills work with **Claude Code, OpenAI Codex, Antigravity/Gemini, Cursor, and GitHub Copilot**; the `PreToolUse` guard hook is wired for Claude Code (see [harness adapters](agent-setup/HARNESS-ADAPTERS.md)).
+
+**The problem it starts from:** when you use several coding AIs every day, each one has its own rules, each one starts every session by re-reading everything, and a rule written in a file is only a request. This kit puts the rules in one place and moves the few that must never break into code.
 
 - **Zero framework bloat:** Plain Markdown + Python standard library. No Node/WASM runtime, no silent background token burn.
 - **Deterministic guardrails:** Enforce read-only mounts, lint config protection, secret scanning, and `--no-verify` blocks in code—not polite prose.
@@ -89,6 +91,20 @@ Generate a zero-AI `STATUS.md` across your repositories anytime:
 ```bash
 python hooks/sync_stato.py /path/to/workspace --out STATUS.md
 ```
+
+## Limits
+
+Read this before you rely on it:
+
+- **The guard is a safety net, not a sandbox.** `guard_pretool.py` matches patterns in the command text. It blocks `git commit --no-verify`, edits to protected paths and edits to lint configs. It does **not** catch a deletion done through an interpreter (for example a Python one-liner), and it does not block `git push --no-verify`.
+- **Only Claude Code is wired.** The `PreToolUse` hook is set up for Claude Code. For the other agents, the kit gives you the rules files and skills; enforcement is by instruction, not by code.
+- **The secret scan is pattern-based.** `check_secrets.py` finds the patterns it knows and will miss the rest.
+- **The tests cover the three hooks**, not the instructions in the Markdown files and skills. Those are written from daily use and are not benchmarked.
+- **The skills are short.** They are one-page rewrites of ideas from other people's work (see [CREDITS](CREDITS.md)). If you want the full version, use the originals.
+
+## Credits
+
+Several skills (`grill-me`, `diagnosing-bugs`, `writing-for-agents`, `handoff`, `retro`, `research`) are inspired by Matt Pocock's [mattpocock/skills](https://github.com/mattpocock/skills), which is worth reading on its own. Details in [CREDITS.md](CREDITS.md).
 
 ## Documentation & Contributions
 

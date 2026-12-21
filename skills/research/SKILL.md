@@ -5,6 +5,8 @@ description: Investigate a technical question, API, or standard against primary 
 
 # Primary-Source Research
 
+> Inspired by the [`research`](https://github.com/mattpocock/skills/tree/main/skills/engineering/research) skill in [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, Matt Pocock). This is a shorter rewrite with the kit's own rules; for the full original, use his.
+
 Gather verified facts from official documentation, specifications, or source repositories—never guess undocumented APIs, flags, or versions.
 
 ## Workflow

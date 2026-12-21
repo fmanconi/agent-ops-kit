@@ -5,6 +5,8 @@ description: Conduct a post-session retrospective to turn friction, repeated cor
 
 # Session Retrospective
 
+> Inspired by the [`retro`](https://github.com/mattpocock/skills/tree/main/skills/engineering/retro) skill in [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, Matt Pocock). This is a shorter rewrite with the kit's own rules; for the full original, use his.
+
 Analyze what slowed down or broke during the session and propose **targeted, minimal fixes** to the agent harness—never apply edits silently.
 
 ## Steps

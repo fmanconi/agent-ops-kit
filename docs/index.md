@@ -6,6 +6,8 @@
 - **AI Agent Setup Pack:** [agent-setup/ on GitHub](https://github.com/fmanconi/agent-ops-kit/tree/main/agent-setup) (playbook, prompts, harness adapters, verification spec)
 - **Guida Extra in Italiano:** [Introduzione & Manuale in Italiano](it/index.md) · [Scarica il PDF (IT)](it/Guida-Integrazione-IA-Efficiente.pdf)
 
+> **Credits:** several skills are inspired by Matt Pocock's [mattpocock/skills](https://github.com/mattpocock/skills) (MIT). See [CREDITS](https://github.com/fmanconi/agent-ops-kit/blob/main/CREDITS.md).
+
 ## Why This Exists
 
 Running one AI in a single chat is easy. Running **multiple AI tools** (Claude Code, OpenAI Codex, Antigravity/Gemini, Cursor, GitHub Copilot) across real projects without duplicating instructions, leaking secrets, or wasting tokens is a **systems engineering problem**.

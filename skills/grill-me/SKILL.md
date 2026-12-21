@@ -5,6 +5,8 @@ description: Stress-test a plan, architecture, or design decision through round-
 
 # Grill-Me — Decision-Tree Interview
 
+> Inspired by the [`grill-me`](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me) skill in [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, Matt Pocock). This is a shorter rewrite with the kit's own rules; for the full original, use his.
+
 Challenge the proposed plan relentlessly until every ambiguous fork is resolved and backed by an objective completion criterion.
 
 ## Rules
