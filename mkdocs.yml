@@ -8,6 +8,8 @@ copyright: Copyright &copy; 2026 Federico Manconi
 
 theme:
   name: material
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
   language: en
   font:
     text: IBM Plex Sans
@@ -41,6 +43,9 @@ theme:
     - search.suggest
     - content.code.copy
     - content.action.edit
+
+extra_css:
+  - assets/extra.css
 
 markdown_extensions:
   - admonition

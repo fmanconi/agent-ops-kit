@@ -1,0 +1,9 @@
+/* Night City palette for dark mode (#0A0A0F / #FCEE09 / #FF003C) */
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color: #0A0A0F;
+  --md-primary-fg-color: #14141C;
+  --md-primary-bg-color: #F2F2F2;
+  --md-accent-fg-color: #FCEE09;
+  --md-typeset-a-color: #FCEE09;
+  --md-code-bg-color: #14141C;
+}

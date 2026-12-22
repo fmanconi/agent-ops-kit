@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/assets/banner.png" alt="Agent Ops Kit: rules, skills and guardrails for multi-agent coding" width="100%"/>
+</p>
+
 <h1 align="center">Agent Ops Kit</h1>
 
 <h3 align="center"><em>A lightweight, cross-harness blueprint, skill pack, and deterministic guardrail kit to run multiple coding AIs without context drift or broken rules.</em></h3>
