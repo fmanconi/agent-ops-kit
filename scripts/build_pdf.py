@@ -356,7 +356,7 @@ def build(preview: bool = False, italian: bool = False) -> None:
         </div>
         <div class="cover-card">
           <div class="k">Included Artifacts</div>
-          <div class="v">AGENTS.md templates, 7 Agent Skills (SKILL.md), 3 Python hooks, and a safe bootstrap CLI.</div>
+          <div class="v">AGENTS.md templates, Agent Skills (SKILL.md), Python hooks, and a safe bootstrap CLI.</div>
         </div>
         <div class="cover-card">
           <div class="k">Compatibility</div>
